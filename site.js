@@ -208,12 +208,7 @@ if(location.hash.startsWith('#lesson-')){const el=document.getElementById(locati
     if (!menu.hidden && !one('.book-bar').contains(e.target)) openMenu(false);
   });
   matchMedia('(min-width:1024px)').addEventListener('change', () => openMenu(false));
-  one('.book-share').addEventListener('click', () => {
-    const address = new URL(document.querySelector('link[rel="canonical"]').href);
-    current.forEach((value,key) => address.searchParams.set(key,value));
-    address.searchParams.set('lang', t('zh','en'));
-    copy(address.href,t('已复制分享链接','Share link copied'));
-  });
+  one('.book-share').addEventListener('click', () => takeaway.share());
   all('[data-lesson-copy]').forEach(button => button.addEventListener('click', () => {
     copy(button.closest('.practice').querySelector('p').innerText);
   }));
@@ -301,6 +296,7 @@ if(location.hash.startsWith('#lesson-')){const el=document.getElementById(locati
     one('#goal-copy').textContent = t(brief,briefEN);
     one('#goal-go').href = one('#lessons .load-note') ? '#lessons' : '#lesson-' + id;
     one('.spectrum').style.filter = 'hue-rotate(' + chosen*23 + 'deg)';
+    takeaway.update();
   }
   one('#goal-go').addEventListener('click', () => {
     if (!one('#lesson-reset').hidden) one('#lesson-reset').click();
@@ -456,6 +452,193 @@ if(location.hash.startsWith('#lesson-')){const el=document.getElementById(locati
     });
   });
 
+  // Only public, enumerated examples go into URLs. Notes and checkmarks stay in memory.
+  const takeaway=(() => {
+    const edition="gemini-handbook";
+    const text=selector=>one(selector).textContent.trim();
+    const shared=params.get('via')==='example';
+    const origin=shared?'example':document.referrer.startsWith('https://aipmandy.github.io/FreeKit/')?'freekit':document.referrer?'referral':'direct';
+    const recorded=new Set();
+    function metric(name){
+      if(recorded.has(name))return;
+      recorded.add(name);
+      const key='freekit.'+edition+'.'+origin+'.'+name;
+      try{sessionStorage.setItem(key,String((Number(sessionStorage.getItem(key))||0)+1))}catch{}
+      document.dispatchEvent(new CustomEvent('freekit:handbook',{detail:{edition,origin,name,language:t('zh','en')}}));
+    }
+    function sampleURL(){
+      const address=new URL(one('link[rel="canonical"]').href);
+      current.forEach((value,key)=>address.searchParams.set(key,value));
+      address.searchParams.set('lang',t('zh','en'));
+      address.searchParams.set('via','example');
+      address.hash='take-home';
+      return address.href;
+    }
+    function selection(){
+      return [text('#model-tool')+' · '+text('#goal-name'),text('#goal-copy')];
+    }
+    function steps(){
+      return [
+        t("先写一个可验证的标准，再把示例指令改成自己的任务。", "Set one testable criterion, then adapt the example prompt to your task."),
+        [
+          t("回到原文查一条关键结论，写明出处、日期和适用范围。", "Check a central claim against the original. Note its source, date and scope."),
+          t("用键盘从入口走到结果，再试一次无效输入。", "Use the keyboard from start to result and try an invalid input."),
+          t("手算一组数，与原表核对单位、缺失值和去重规则。", "Calculate a sample manually. Check units, missing values and duplicates against the source."),
+          t("把事实、引用和个人判断分开，删去无法核实的论断。", "Separate facts, quotations and opinion. Remove claims you cannot substantiate."),
+          t("审阅修改范围，用同一测试对比修改前后的结果。", "Review the scope of the change and run the same test before and after.")
+        ][chosen],
+        t("列出仍无法确认的内容，把下一次需要补的材料写清楚。", "List unresolved items and the evidence you need for the next round.")
+      ];
+    }
+    const sheet=one('#take-home');
+    // Keep classic handbook controls usable if the browser still has an earlier page.
+    if(!sheet)return {begin(){},update(){},share:()=>copy(sampleURL())};
+    const open=document.createElement('button');
+    open.id='take-open';
+    open.type='button';
+    open.setAttribute('aria-expanded','false');
+    open.setAttribute('aria-controls','take-home');
+    one(".desk .route-card").append(open);
+    const get=id=>sheet.querySelector('#take-'+id);
+    const boxes=Array.from(sheet.querySelectorAll('input[type="checkbox"]'));
+    const draftFields=[get('goal'),get('issue')];
+    let previous,missing=false;
+    const name=()=>t("成果核验单", "Quality check");
+    const topic=()=>t("把作品变成可信的项目经历", "Turning a work sample into credible experience");
+    function sum(){
+      const count=boxes.filter(b=>b.checked).length;
+      get('progress').textContent=count===3?t('已核对 3 项','All 3 checked'):t('已核对 ','Checked ')+count+' / 3';
+      if(count===3)metric('checklist_complete');
+    }
+    function asText(){
+      return [name()+' · '+text('#take-name'),text('#take-example'),'',
+        ...steps().map((line,i)=>(boxes[i].checked?'[x] ':'[ ] ')+line),
+        '',t('公开练习链接','Public exercise link'),sampleURL(),'Andy · FreeKit'].join('\n');
+    }
+    function clearDraft(){
+      get('error').textContent='';
+      draftFields.forEach(el=>el.removeAttribute('aria-invalid'));
+      get('out').hidden=true;
+      get('note').textContent='';
+    }
+    function update(){
+      const key=JSON.stringify([...current]);
+      if(key!==previous){
+        boxes.forEach(el=>el.checked=false);
+        if(previous!==undefined)missing=false;
+        previous=key;
+      }
+      clearDraft();
+      open.textContent=t("生成成果核验单", "Make a quality check")+'  ↓';
+      const [title,body]=selection();
+      get('name').textContent=title;
+      get('example').textContent=body;
+      get('type').textContent=name();
+      get('scope').textContent=topic();
+      const labels={
+        back: t("↑ 返回任务", "↑ Back to task"),
+        check: t("交付前核对", "Before you hand it over"),
+        copy: t("复制记录", "Copy review"),
+        save: t("下载 TXT", "Save TXT"),
+        share: t("复制公开练习链接", "Copy exercise link"),
+        safe: t("链接只打开公开示例，不含你的输入、勾选和咨询草稿。", "Links open a public example. Your inputs, checks and consultation draft stay private."),
+        prepare: t("带着结果咨询 Andy", "Discuss your work with Andy"),
+        fit: t("单次咨询前，先写清问题", "Plan a one-time consultation"),
+        offer: t("如果还不确定下一步怎么做，可把目标和难点整理好，再到个人官网咨询。是否适合、费用、时长和交付范围由双方事先确认。", "If you need help deciding what to do next, prepare a question for Andy. Confirm fit, fees, duration and scope before booking."),
+        privacy: t("这里只生成草稿，不联网提交。请隐去姓名、客户信息和内部数据。", "This draft stays on this page. Leave out names, client details and confidential data."),
+        goal: t("你希望做出什么？（6–160 字）", "What do you want to achieve? (6–160 characters)"),
+        issue: t("试过什么，卡在哪里？（6–160 字）", "What have you tried and where are you stuck? (6–160 characters)"),
+        make: t("生成咨询草稿", "Prepare draft"),
+        next: t("还未发送。复制后到官网选择单次咨询，粘贴到需求栏，确认再提交。", "Nothing has been sent. Copy the draft, select a one-time consultation on the Chinese form, paste it into the request field and review it before submitting."),
+        copyNote: t("复制草稿", "Copy draft"),
+        go: t("前往官网预约 ↗", "Open form (ZH) ↗")
+      };
+      sheet.querySelectorAll('[data-word]').forEach(el=>{el.textContent=labels[el.dataset.word]});
+      steps().forEach((line,i)=>boxes[i].nextElementSibling.textContent=line);
+      get('shared').hidden=!shared;
+      get('shared').textContent=missing ?
+        t('原示例已变更，已打开当前可用的练习。','That example has changed. You can use the current exercise instead.') :
+        t('这是公开练习。请按你自己的情况核对。','This is a public exercise. Make your own checks below.');
+      sum();
+    }
+    function reveal(focus){
+      sheet.hidden=false;
+      open.setAttribute('aria-expanded','true');
+      if(focus){
+        get('name').focus({preventScroll:true});
+        sheet.scrollIntoView({block:'start'});
+        metric('sheet_open');
+      }
+    }
+    function begin(){
+      metric('visit');
+      if(shared||location.hash==='#take-home'){
+        missing=shared && ([...current].some(([key,value])=>params.get(key)!==value) ||
+          [...params.keys()].some(key=>!current.has(key)&&key!=='lang'&&key!=='via'&&!key.startsWith('utm_')));
+        update();
+        reveal(false);
+        if(shared)metric('shared_open');
+      }
+    }
+    open.addEventListener('click',()=>reveal(true));
+    get('back').addEventListener('click',()=>{
+      sheet.hidden=true;
+      open.setAttribute('aria-expanded','false');
+      open.focus({preventScroll:true});
+      open.scrollIntoView({block:'center'});
+    });
+    boxes.forEach(box=>box.addEventListener('change',sum));
+    async function copyHere(value,msg,event){
+      await copy(value,msg);
+      if(manual.open)return;
+      metric(event);
+      if(event==='result_copy' && boxes.every(b=>b.checked) && value===asText())metric('review_activated');
+    }
+    get('copy').addEventListener('click',()=>copyHere(asText(),t('已复制核对记录','Review copied'),'result_copy'));
+    get('save').addEventListener('click',()=>{
+      try{
+        const temp=URL.createObjectURL(new Blob(['\uFEFF',asText()],{type:'text/plain;charset=utf-8'}));
+        const file=document.createElement('a');
+        file.download=edition+'-'+t('核对记录','review')+'.txt';
+        file.href=temp;
+        sheet.append(file);file.click();file.remove();
+        setTimeout(()=>URL.revokeObjectURL(temp),4000);
+        metric('download_requested');
+        say(t('已请求下载。若未保存，请复制记录。','Download requested. You can also copy the review.'));
+      }catch{say(t('浏览器无法下载，请使用复制。','Download unavailable. Use Copy instead.'))}
+    });
+    async function share(){
+      await copyHere(sampleURL(),t('已复制公开示例链接','Public example link copied'),'share_link_copy');
+    }
+    get('share').addEventListener('click',share);
+    get('ask').addEventListener('toggle',()=>{if(get('ask').open)metric('consult_open')});
+    draftFields.forEach(field=>field.addEventListener('input',clearDraft));
+    get('form').addEventListener('submit',e=>{
+      e.preventDefault();
+      clearDraft();
+      const bad=draftFields.find(el=>el.value.trim().length<6);
+      if(bad){
+        bad.setAttribute('aria-invalid','true');
+        get('error').textContent=t('请把目标和卡点各写满 6 个字符。','Use at least six characters each for your goal and obstacle.');
+        bad.focus();
+        return;
+      }
+      const [goal,issue]=draftFields.map(el=>el.value.trim());
+      get('note').textContent=[t('希望单次咨询','One-time consultation request')+' · '+topic(),
+        t('我用过的练习','Exercise')+' · '+name()+' / '+edition,
+        t('入口','Source')+' · '+({example:t('分享练习','Public exercise'),freekit:'FreeKit',referral:t('外部链接','Referral'),direct:t('直接访问','Direct')})[origin],
+        t('希望达成','Goal')+' · '+goal,t('目前的卡点','Obstacle')+' · '+issue,
+        t('请先确认是否适合、时间和费用。','Please confirm fit, availability and fees first.')].join('\n');
+      get('out').hidden=false;
+      get('note').focus();
+      metric('brief_ready');
+    });
+    get('copy-note').addEventListener('click',()=>copyHere(get('note').textContent,t('已复制，尚未发送','Copied. Nothing has been sent.'),'brief_copy'));
+    get('consult').addEventListener('click',()=>metric('consult_form_open_requested'));
+    return {begin,update,share};
+  })();
+
+
   const title = document.title;
   const desc = one('meta[name="description"]');
   const summary = desc.content;
@@ -465,6 +648,10 @@ if(location.hash.startsWith('#lesson-')){const el=document.getElementById(locati
     lang.setAttribute('aria-label',t('EN · Switch to English','中文 · 切换到中文'));
     document.title = t(title,lang.dataset.title);
     desc.content = t(summary,lang.dataset.description);
+    for (const key of ['title','description']) {
+      const value = key==='title' ? document.title : desc.content;
+      all('meta[property="og:'+key+'"],meta[name="twitter:'+key+'"]').forEach(el=>{el.content=value});
+    }
     openMenu(false);
     all('[data-zh-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.zhLabel,el.dataset.enLabel)));
     renderTask();
@@ -482,6 +669,7 @@ if(location.hash.startsWith('#lesson-')){const el=document.getElementById(locati
     localize();
   });
   localize();
+  takeaway.begin();
   if (location.hash) requestAnimationFrame(() => {
     const id = location.hash.slice(1);
     showTarget(id);
