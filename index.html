@@ -2,56 +2,144 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#090f16">
-<meta name="description" content="AI 酋长 Andy 出品：Gemini 2026 保姆级实战攻略。18 章完整教程、32 份可复制 Prompt、Skills/Deep Research/Canvas/Gemini CLI/API、7 天训练营、30 天项目路线与免费 PDF。">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#090e15">
+<meta name="description" content="从研究简报、Canvas 原型、CSV 报表到 Gemini CLI，按成果选择练习。包含 18 章教程、32 个任务模板和训练计划。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://aipmandy.github.io/gemini-handbook/">
-<meta property="og:type" content="website"><meta property="og:title" content="Gemini 保姆级实战攻略 · AI 酋长 Andy"><meta property="og:description" content="不是学会聊天，而是学会交付。18 章、32 个模板、7 天训练和 30 天项目，永久免费阅读。"><meta property="og:url" content="https://aipmandy.github.io/gemini-handbook/">
-<title>Gemini 保姆级实战攻略｜从零到能交付 · AI酋长Andy</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Gemini 实战手册 · 按研究、写作、数据与开发选课｜Andy"><meta property="og:description" content="从研究简报、Canvas 原型、CSV 报表到 Gemini CLI，按成果选择练习。包含 18 章教程、32 个任务模板和训练计划。"><meta property="og:url" content="https://aipmandy.github.io/gemini-handbook/">
+<title>Gemini 实战手册 · 按研究、写作、数据与开发选课｜Andy</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="stylesheet" href="./style.css">
 <script src="./data.js" defer></script><script src="./site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Gemini 保姆级实战攻略","description":"18章实战课程、32个可复制指令、7天训练营与30天项目路线","inLanguage":"zh-CN","dateModified":"2026-11-23","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"AI 酋长 Andy · 星觉科技","url":"https://metaver.vip/"},"url":"https://aipmandy.github.io/gemini-handbook/"}</script>
 <meta name="gemini-repository" content="AIPMAndy/gemini-handbook">
+<meta property="og:image" content="https://raw.githubusercontent.com/AIPMAndy/gemini-handbook/main/field-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gemini 实战手册 · 按研究、写作、数据与开发选课｜Andy">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:title" content="Gemini 实战手册 · 按研究、写作、数据与开发选课｜Andy">
+<meta name="twitter:description" content="从研究简报、Canvas 原型、CSV 报表到 Gemini CLI，按成果选择练习。包含 18 章教程、32 个任务模板和训练计划。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/AIPMAndy/gemini-handbook/main/field-cover.png">
 </head>
 <body>
-<a class="skip-link" href="#main">跳到正文</a>
-<div class="aurora aurora-a" aria-hidden="true"></div><div class="aurora aurora-b" aria-hidden="true"></div>
-<header class="masthead" id="top">
- <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark">G<span>·</span></span><span class="brand-text">GEMINI <small>FIELD GUIDE</small></span></a>
- <nav class="navlinks" aria-label="主导航"><a href="#paths">学习路径</a><a href="#lessons">完整教程</a><a href="#prompts">指令库</a><a href="#bootcamp">训练营</a><a href="#download">PDF</a><a href="#contact">联系作者</a></nav>
- <a class="nav-cta" href="https://github.com/AIPMAndy/gemini-handbook" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+<a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
+<header class="book-bar">
+  <div class="book-in">
+    <a class="book-brand" href="#top"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2Q11 11 2 12Q11 13 12 22Q13 13 22 12Q13 11 12 2ZM20 2v5m-2.5-2.5h5"/></svg>Gemini Field Guide</a>
+    <nav class="book-links" data-zh-label="主导航" data-en-label="Main navigation" aria-label="主导航"><a href="#paths"><span class="cn-text" lang="zh-CN">学习路径</span><span class="en-text" lang="en">Paths (ZH)</span></a><a href="#lessons"><span class="cn-text" lang="zh-CN">课程目录</span><span class="en-text" lang="en">Courses (ZH)</span></a><a href="#prompts"><span class="cn-text" lang="zh-CN">指令库</span><span class="en-text" lang="en">Prompts (ZH)</span></a><a href="#bootcamp"><span class="cn-text" lang="zh-CN">训练计划</span><span class="en-text" lang="en">Practice (ZH)</span></a><a href="#download"><span class="cn-text" lang="zh-CN">下载</span><span class="en-text" lang="en">PDF</span></a><a href="#contact"><span class="cn-text" lang="zh-CN">作者</span><span class="en-text" lang="en">Andy</span></a><a class="en-text" lang="en" href="#field-index">Gemini lessons</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a></nav>
+    <div class="book-utilities">
+
+      <button class="book-lang" type="button" data-title="Gemini Field Guide · Find the right exercise for your project" data-description="Choose a research, writing, data, prototyping or coding task. Get a starting prompt and a practical way to verify your output." lang="en" aria-label="EN · Switch to English"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="cn-text" lang="zh-CN">EN</span><span class="en-text" lang="en">中文</span></button>
+      <button class="book-menu" id="book-menu" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="book-nav"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+  <nav class="book-more" id="book-nav" data-zh-label="手机导航" data-en-label="Mobile navigation" aria-label="手机导航" hidden><a href="#paths"><span class="cn-text" lang="zh-CN">学习路径</span><span class="en-text" lang="en">Paths (ZH)</span></a><a href="#lessons"><span class="cn-text" lang="zh-CN">课程目录</span><span class="en-text" lang="en">Courses (ZH)</span></a><a href="#prompts"><span class="cn-text" lang="zh-CN">指令库</span><span class="en-text" lang="en">Prompts (ZH)</span></a><a href="#bootcamp"><span class="cn-text" lang="zh-CN">训练计划</span><span class="en-text" lang="en">Practice (ZH)</span></a><a href="#download"><span class="cn-text" lang="zh-CN">下载</span><span class="en-text" lang="en">PDF</span></a><a href="#contact"><span class="cn-text" lang="zh-CN">作者</span><span class="en-text" lang="en">Andy</span></a><a class="en-text" lang="en" href="#field-index">Gemini lessons</a>
+      <a class="en-text" lang="en" href="#exercises">Exercises</a>
+      <a class="en-text" lang="en" href="#edition">Chinese edition</a>
+      <a class="en-text" lang="en" href="#andy-links">Contact</a>
+    <a href="./downloads/gemini-practical-handbook.pdf" download><span class="cn-text" lang="zh-CN">下载中文 PDF</span><span class="en-text" lang="en">Download PDF (Chinese)</span></a>
+    <a href="https://github.com/AIPMAndy/gemini-handbook" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
 </header>
+<div class="book-pop" role="status" aria-live="polite"></div>
+<dialog class="manual-copy" aria-labelledby="copy-title">
+  <form method="dialog"><p id="copy-title"><span class="cn-text" lang="zh-CN">浏览器无法自动复制。已选中文字，长按或按 ⌘/Ctrl + C 复制。</span><span class="en-text" lang="en">Automatic copy is unavailable. Press and hold, or use ⌘/Ctrl + C to copy the selection.</span></p>
+  <textarea readonly data-zh-label="手动复制内容" data-en-label="Text to copy" aria-label="手动复制内容"></textarea><button class="action"><span class="cn-text" lang="zh-CN">完成</span><span class="en-text" lang="en">Done</span></button></form>
+</dialog>
 <main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
- <div class="hero-main">
-   <div class="eyebrow"><span class="signal"></span> FREE · OPEN CONTENT · PRACTICAL FIRST <span class="eyebrow-line"></span> 2026 EDITION</div>
-   <h1 id="hero-title">不只是会用 <span class="gradient-ink">Gemini。</span><br>而是学会<br><em>真正交付。</em></h1>
-   <p class="hero-description">从零基础提问，到 Deep Research、Canvas、Skills、Gemini CLI 与 API。每一章都有具体操作、成果文件和验收标准。不是功能清单，是一套能照做的工作系统。</p>
-   <div class="actions"><a class="btn btn-primary" href="#paths">选择我的学习路线 <span>↗</span></a><a class="btn btn-outline" href="./downloads/gemini-practical-handbook.pdf" download>免费 PDF <span>↓</span></a></div>
-   <div class="hero-contact" aria-label="AI 酋长 Andy 作者联系渠道">
-     <span class="hero-contact-author">教程作者 <strong>AI 酋长 Andy</strong></span>
-     <a class="hero-contact-site" href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 <strong>metaver.vip</strong> ↗</a>
-     <button class="hero-contact-wechat" type="button" data-copy="wechat" aria-label="复制 AI 酋长 Andy 的微信号 AIPMAndy">微信 <strong>AIPMAndy</strong> <span>点击复制</span></button>
-   </div>
-   <div class="hero-notice"><span>独立中文教程，非 Google 官方</span><i></i><span>无需付费 / 不强制留资</span><i></i><span>知识核验：2026.11.23</span></div>
- </div>
- <aside class="hero-panel" aria-label="实战交付流程">
-   <div class="panel-head"><span class="micro-label">THE DELIVERY LOOP</span><span class="status-dot">● <span>READY TO BUILD</span></span></div>
-   <div class="terminal-icon" aria-hidden="true"><span class="diamond d1"></span><span class="diamond d2"></span><span class="diamond d3"></span></div>
-   <div class="terminal-title">一条指令，<br>变成一个可验收成果。</div>
-   <div class="pipeline">
-     <div><b>01</b><span>明确真实问题</span><small>GOAL</small></div>
-     <div><b>02</b><span>提供可核实材料</span><small>INPUT</small></div>
-     <div><b>03</b><span>产出交付文件</span><small>OUTPUT</small></div>
-     <div><b>04</b><span>逐条证据验收</span><small>VERIFY</small></div>
-   </div>
-   <p class="terminal-foot">NO HYPE. ONLY REPRODUCIBLE RESULTS.</p>
- </aside>
-</section>
-<section class="stats wrap" aria-label="教程内容概览">
- <div><strong>18</strong><span>体系实战章节</span></div><div><strong>32</strong><span>可复制 Prompt</span></div><div><strong>07</strong><span>天完成入门</span></div><div><strong>30</strong><span>天做出作品集</span></div>
-</section>
+  <section class="desk" id="top" aria-labelledby="hero-title">
+    <svg class="spectrum" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="hue"><stop stop-color="#72f2ce"/><stop offset=".3" stop-color="#3598fa"/><stop offset=".57" stop-color="#6d7ade"/><stop offset=".84" stop-color="#ff8e8a"/><stop offset="1" stop-color="#fcdba8"/></linearGradient></defs>
+<g stroke="url(#hue)" stroke-width="1.35" fill="none"><path d="M-90 160 C 240 640 365 -80 760 226 S 1310 500 1540 60"/><path d="M-90 164 C 240 628 365 -65 760 227 S 1310 486 1540 68"/><path d="M-90 168 C 240 616 365 -50 760 228 S 1310 472 1540 76"/><path d="M-90 172 C 240 604 365 -35 760 229 S 1310 458 1540 84"/><path d="M-90 176 C 240 592 365 -20 760 230 S 1310 444 1540 92"/><path d="M-90 180 C 240 580 365 -5 760 231 S 1310 430 1540 100"/><path d="M-90 184 C 240 568 365 10 760 232 S 1310 416 1540 108"/><path d="M-90 188 C 240 556 365 25 760 233 S 1310 402 1540 116"/><path d="M-90 192 C 240 544 365 40 760 234 S 1310 388 1540 124"/><path d="M-90 196 C 240 532 365 55 760 235 S 1310 374 1540 132"/><path d="M-90 200 C 240 520 365 70 760 236 S 1310 360 1540 140"/><path d="M-90 204 C 240 508 365 85 760 237 S 1310 346 1540 148"/><path d="M-90 208 C 240 496 365 100 760 238 S 1310 332 1540 156"/><path d="M-90 212 C 240 484 365 115 760 239 S 1310 318 1540 164"/><path d="M-90 216 C 240 472 365 130 760 240 S 1310 304 1540 172"/><path d="M-90 220 C 240 460 365 145 760 241 S 1310 290 1540 180"/><path d="M-90 224 C 240 448 365 160 760 242 S 1310 276 1540 188"/><path d="M-90 228 C 240 436 365 175 760 243 S 1310 262 1540 196"/><path d="M-90 232 C 240 424 365 190 760 244 S 1310 248 1540 204"/><path d="M-90 236 C 240 412 365 205 760 245 S 1310 234 1540 212"/><path d="M-90 240 C 240 400 365 220 760 246 S 1310 220 1540 220"/><path d="M-90 244 C 240 388 365 235 760 247 S 1310 206 1540 228"/><path d="M-90 248 C 240 376 365 250 760 248 S 1310 192 1540 236"/><path d="M-90 252 C 240 364 365 265 760 249 S 1310 178 1540 244"/><path d="M-90 256 C 240 352 365 280 760 250 S 1310 164 1540 252"/><path d="M-90 260 C 240 340 365 295 760 251 S 1310 150 1540 260"/><path d="M-90 264 C 240 328 365 310 760 252 S 1310 136 1540 268"/><path d="M-90 268 C 240 316 365 325 760 253 S 1310 122 1540 276"/><path d="M-90 272 C 240 304 365 340 760 254 S 1310 108 1540 284"/><path d="M-90 276 C 240 292 365 355 760 255 S 1310 94 1540 292"/><path d="M-90 280 C 240 280 365 370 760 256 S 1310 80 1540 300"/><path d="M-90 284 C 240 268 365 385 760 257 S 1310 66 1540 308"/><path d="M-90 288 C 240 256 365 400 760 258 S 1310 52 1540 316"/><path d="M-90 292 C 240 244 365 415 760 259 S 1310 38 1540 324"/><path d="M-90 296 C 240 232 365 430 760 260 S 1310 24 1540 332"/><path d="M-90 300 C 240 220 365 445 760 261 S 1310 10 1540 340"/><path d="M-90 304 C 240 208 365 460 760 262 S 1310 -4 1540 348"/><path d="M-90 308 C 240 196 365 475 760 263 S 1310 -18 1540 356"/><path d="M-90 312 C 240 184 365 490 760 264 S 1310 -32 1540 364"/><path d="M-90 316 C 240 172 365 505 760 265 S 1310 -46 1540 372"/><path d="M-90 320 C 240 160 365 520 760 266 S 1310 -60 1540 380"/><path d="M-90 324 C 240 148 365 535 760 267 S 1310 -74 1540 388"/><path d="M-90 328 C 240 136 365 550 760 268 S 1310 -88 1540 396"/><path d="M-90 332 C 240 124 365 565 760 269 S 1310 -102 1540 404"/><path d="M-90 336 C 240 112 365 580 760 270 S 1310 -116 1540 412"/><path d="M-90 340 C 240 100 365 595 760 271 S 1310 -130 1540 420"/></g></svg>
+<div class="book-in spectrum-center">
+  <p class="folio">GEMINI　 /　 <span class="cn-text" lang="zh-CN">独立学习手册</span><span class="en-text" lang="en">INDEPENDENT WORKBOOK</span></p>
+  <h1 id="hero-title"><span class="cn-text" lang="zh-CN">用 <em>Gemini</em> 做什么？</span><span class="en-text" lang="en">What will you make<br>with <em>Gemini?</em></span></h1>
+  <p class="dek"><span class="cn-text" lang="zh-CN">选一个想做的成果，拿到练习指令和对应课程。</span><span class="en-text" lang="en">Pick a deliverable to get a starter prompt and the matching lesson.</span></p>
+  <div class="choices goals"><button type="button" aria-pressed="true"><span class="cn-text" lang="zh-CN">研究简报</span><span class="en-text" lang="en">Research</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">交互原型</span><span class="en-text" lang="en">Prototype</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">数据报表</span><span class="en-text" lang="en">Data</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">文章草稿</span><span class="en-text" lang="en">Writing</span></button><button type="button" aria-pressed="false"><span class="cn-text" lang="zh-CN">改代码</span><span class="en-text" lang="en">Code</span></button></div>
+  <div class="route-card">
+    <div class="route-tag" aria-live="polite"><span id="model-tool">Deep Research</span><b id="model-id">M05</b></div>
+    <div class="route-copy" aria-live="polite"><h2 id="goal-name"></h2><p id="goal-copy"></p></div>
+    <div class="route-end"><button class="action" id="ask-gemini"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg><span class="cn-text" lang="zh-CN">复制指令</span><span class="en-text" lang="en">Copy prompt</span></button><a id="goal-go" href="#lesson-M05"><span class="cn-text" lang="zh-CN">打开课程</span><span class="en-text" lang="en">Lesson (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="links-below"><a class="action" href="#first-task"><span class="cn-text" lang="zh-CN">第一次用 Gemini</span><span class="en-text" lang="en">First exercise (ZH)</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="ghost" href="./downloads/gemini-practical-handbook.pdf" download><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg><span class="cn-text" lang="zh-CN">下载 PDF</span><span class="en-text" lang="en">PDF (ZH)</span></a></div>
+</div>
+  </section>
+  <div class="colophon" id="andy-links">
+    <div class="book-in hero-contact">
+      <span class="byline"><b>Andy</b> <span class="cn-text" lang="zh-CN">独立编写</span><span class="en-text" lang="en">Independent guide</span></span>
+      <button class="book-wechat" type="button" data-copy="wechat"><span class="cn-text" lang="zh-CN">微信 AIPMAndy</span><span class="en-text" lang="en">WeChat AIPMAndy</span> <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> <span class="cn-text" lang="zh-CN">复制</span><span class="en-text" lang="en">Copy</span></button>
+      <a href="https://x.com/AIPMAndy" target="_blank" rel="noopener noreferrer">X @AIPMAndy ↗</a>
+      <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">个人官网</span><span class="en-text" lang="en">Andy’s site</span> ↗</a>
+      <a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer"><span class="cn-text" lang="zh-CN">公司官网</span><span class="en-text" lang="en">Company</span> ↗</a>
+      <a href="https://github.com/AIPMAndy/gemini-handbook" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
+    </div>
+  </div>
+  <section class="lessons-en en-text" lang="en" id="field-index">
+      <div class="book-in">
+        <div>
+          <div class="folio">ENGLISH EDITION</div><h2>Gemini lessons</h2>
+          <label for="index-search">Search lessons</label>
+          <div class="query-row"><input id="index-search" type="search" autocomplete="off" placeholder="Try research or writing"><button type="button" id="index-clear">Clear</button></div>
+          <span role="status" id="index-tally"></span>
+          <a class="try-check" href="#practice-check">Try it here · Check a duplicate row ↓</a>
+        </div>
+        <div><div id="index-results"></div><button id="index-more" type="button" hidden>Show all</button></div>
+      </div>
+    </section>
+  <section class="lessons-en en-text" lang="en" id="exercises">
+        <div class="book-in"><div class="folio">PRACTICE NOTES / ANDY</div><h2>A short course in better outputs</h2><section class="quiz-box" id="practice-check" tabindex="-1" aria-labelledby="check-title">
+          <div>
+            <div class="folio">INTERACTIVE EXERCISE</div>
+            <h3 id="check-title">Check a duplicate row</h3>
+            <p>These fictional orders contain one repeated ID. Add all ten amounts, then keep only the first row for each order ID and add again.</p><span class="example-lines">A1  10     A2  20
+A3  15     A4   5
+A5  25     A6  10
+A7   5     A8  15
+A9  10     A3  15</span>
+            <p class="hint">Read each ID and amount as a pair. Two different orders may have the same amount.</p>
+          </div>
+          <form autocomplete="off" method="dialog" aria-labelledby="check-title">
+            <label>Total before removing duplicates<input type="number" step="any" min="0" name="raw" inputmode="decimal" required></label><label>Total after removing duplicates<input type="number" step="any" min="0" name="final" inputmode="decimal" required></label>
+            <div class="answer"><button class="action" type="submit">Check answer</button><button type="reset">Start over</button></div>
+            <p class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+            <div><a class="to-index" href="#field-index">↑ Back to English index</a></div>
+          </form>
+        </section>
+        <article class="practice">
+          <div><span class="folio">01</span><h3>Define the outcome</h3></div>
+          <div><p>Tell Gemini who will use the result and what decision it supports. Specify the allowed sources, the output format, a way to verify it and where the assistant must stop for review.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#lesson-M02">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">02</span><h3>Try a research brief</h3></div>
+          <div><p>Start with a question that could have two different answers. For each answer, ask for a primary source, a publication date and one contradictory observation. Inspect the links yourself.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#lesson-M05">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">03</span><h3>Build a prototype</h3></div>
+          <div><p>Sketch a one-page catalog in Canvas using six fictional products. Include a search field, a no-results state and a reset control. Check every action using only the keyboard.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#lesson-M04">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">04</span><h3>Check a dataset</h3></div>
+          <div><p>Give Gemini ten synthetic rows including one duplicate. Ask for the sum before and after removing duplicates, the exact rule used and a calculation you can repeat.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#lesson-M09">Read in Chinese ↗</a></article>
+<article class="practice">
+          <div><span class="folio">05</span><h3>Review your work</h3></div>
+          <div><p>For one week, repeat a small task each day. Record the input, output and time spent checking it. Keep the strongest example for a longer project.</p><button type="button" data-lesson-copy><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M8 8h12v13H8ZM4 16V3h11"/></svg> Copy exercise</button></div>
+          <a href="#bootcamp">Read in Chinese ↗</a></article>
+<a href="#field-index" class="end-index">↑ Back to English index</a>
+</div>
+      </section>
+      <div id="edition" class="source-nag en-text" lang="en">
+        <div class="book-in"><p>The full reference, original exercises and PDF are in Chinese.</p><a href="#paths">Open Chinese reference <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+      </div>
+  <div class="original-source" lang="zh-CN">
+    <div class="read-return en-text" lang="en"><span>Chinese original</span><a href="#field-index">↑ English index</a></div>
 <section class="section wrap intro" id="first-task">
  <div class="section-head"><div><span class="section-num">00 / FIRST RESULT</span><h2>先用 10 分钟，做出第一个成果。</h2><p>不用先学完所有模型。把一段真实且不含隐私的会议文字，变成能执行的行动表。</p></div><span class="section-tag">TRY IT NOW ↗</span></div>
  <div class="first-grid"><div class="steps-card">
@@ -118,7 +206,8 @@
  <div><span class="micro-label">AI CHIEF ANDY · OPEN FIELD GUIDES</span><h2>教程免费。<br>真正重要的是，你做出了什么。</h2><p>如果你正在把 AI 用于职业发展、内容增长或企业获客，可以继续使用我的其他开源项目，也可以了解我的实践服务。</p><p class="closing-contact">作者微信：<strong>AIPMAndy</strong>（在微信搜索添加）　·　个人官网：<a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">https://metaver.vip/ ↗</a></p></div>
  <div class="closing-actions"><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">个人官网 metaver.vip ↗</a><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer" class="btn btn-outline">AI 咨询与陪跑服务 ↗</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">星觉科技 · 企业服务 ↗</a><button class="wechat-btn" type="button" data-copy="wechat">微信 AIPMAndy · 点击复制</button></div>
 </section>
+</div>
 </main>
-<footer class="footer wrap"><div><b>GEMINI FIELD GUIDE</b><span>© 2026 AI 酋长 Andy · 星觉科技。独立开源教程，非 Google 官方产品或授权合作。</span></div><div><a href="#top">返回顶部 ↑</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a href="#contact">微信 AIPMAndy</a><a href="https://github.com/AIPMAndy/gemini-handbook">源代码 ↗</a><a href="https://support.google.com/gemini/" target="_blank" rel="noopener noreferrer">官方帮助 ↗</a></div></footer>
+<footer lang="zh-CN" class="book-end footer wrap"><div><b>GEMINI FIELD GUIDE</b><span>© 2026 AI 酋长 Andy · 星觉科技。独立开源教程，非 Google 官方产品或授权合作。</span></div><div><a href="#top">返回顶部 ↑</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a href="#contact">微信 AIPMAndy</a><a href="https://github.com/AIPMAndy/gemini-handbook">源代码 ↗</a><a href="https://support.google.com/gemini/" target="_blank" rel="noopener noreferrer">官方帮助 ↗</a></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body></html>

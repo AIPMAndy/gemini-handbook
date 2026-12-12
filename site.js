@@ -1,5 +1,24 @@
 (()=>{'use strict';
-const d=window.GEMINI_GUIDE;if(!d){document.body.insertAdjacentHTML('afterbegin','<p style="padding:16px;color:white">课程数据加载失败，请刷新页面。</p>');return;}
+const d=window.GEMINI_GUIDE;
+if (!d || !['modules','prompts','paths','day7','days30','faq','resources'].every(k=>Array.isArray(d[k]) && d[k].length)) {
+  document.querySelectorAll('#paths,#lessons,#prompts,#bootcamp,#faq,#sources').forEach(section => {
+    section.querySelectorAll('input,select,button').forEach(control => { control.disabled = true; });
+    const message = document.createElement('div');
+    message.className = 'load-note';
+    message.setAttribute('role','status');
+    message.textContent = '课程资料未能加载。请检查网络连接后刷新页面。';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'load-retry';
+    retry.textContent = '刷新页面';
+    retry.addEventListener('click', () => location.reload());
+    message.append(retry);
+    const heading = section.querySelector('.section-heading,.section-head');
+    if (heading) heading.after(message);
+    else section.prepend(message);
+  });
+  return;
+}
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cleanUrl=s=>{try{const u=new URL(s,location.href);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
@@ -35,7 +54,7 @@ function makePromptFilters(){$('prompt-category').innerHTML=cats.map(c=>'<option
 let promptCards;
 function renderPrompts(){
   if(!promptCards){
-    $('prompt-grid').innerHTML=d.prompts.map(p=>'<article class="prompt-card"><div class="prompt-meta"><b>'+esc(p.id)+'</b><i>'+esc(p.category)+'</i></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.task)+'</p><div class="output-note"><b>输出</b> '+esc(p.output)+'</div><button type="button" data-role="copy-prompt" data-prompt="'+esc(p.id)+'" aria-label="复制'+esc(p.title)+'完整提示词">复制完整任务协议 ↗</button></article>').join('');
+    $('prompt-grid').innerHTML=d.prompts.map(p=>'<article class="prompt-card"><div class="prompt-meta"><b>'+esc(p.id)+'</b><i>'+esc(p.category)+'</i></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.task)+'</p><div class="output-note"><b>输出</b> '+esc(p.output)+'</div><button type="button" data-role="copy-prompt" data-prompt="'+esc(p.id)+'" aria-label="复制完整任务协议 ↗ · '+esc(p.title)+'">复制完整任务协议 ↗</button></article>').join('');
     promptCards=[...$('prompt-grid').querySelectorAll('.prompt-card')];
   }
   const q=$('prompt-search').value.trim().toLocaleLowerCase(),c=$('prompt-category').value;
@@ -69,7 +88,12 @@ function updateProgress(){
   $('undo-progress').hidden=undoProgress===null;
 }
 function persistProgress(message){const saved=local.set(progressKey,JSON.stringify(progress));progressMessage(saved?message:'本机保存失败；当前进度仅在本次页面有效。');return saved;}
-function renderDay30(){$('day30-list').innerHTML=d.days30.map(a=>'<button type="button" data-role="day30" data-day30="'+a.day+'" aria-pressed="'+(a.day===1?'true':'false')+'" aria-label="第'+a.day+'天 '+esc(a.title)+'"><b>'+String(a.day).padStart(2,'0')+'</b><span>DAY</span></button>').join('');const detail=document.createElement('div');detail.id='day30-detail';detail.className='day30-detail';detail.setAttribute('role','status');$('day30-list').after(detail);setDay30(1)}
+function renderDay30(){
+    $('day30-list').innerHTML=d.days30.map(a=>{
+      const day='第'+String(a.day).padStart(2,'0')+'天';
+      return '<button type="button" data-role="day30" data-day30="'+a.day+'" aria-pressed="'+(a.day===1?'true':'false')+'" aria-label="'+day+' · '+esc(a.title)+'"><b>'+day+'</b></button>';
+    }).join('');
+    const detail=document.createElement('div');detail.id='day30-detail';detail.className='day30-detail';detail.setAttribute('role','status');$('day30-list').after(detail);setDay30(1)}
 function setDay30(day){const a=d.days30.find(x=>x.day===day);if(!a)return;document.querySelectorAll('[data-role="day30"]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day30)===day)));$('day30-detail').textContent='第 '+day+' 天 · '+a.title+'。建议产物：'+a.artifact+'。完工后记录输入、修改和验收证据。'}
 function renderFaq(){$('faq-list').innerHTML=d.faq.map((a,i)=>'<details><summary>'+String(i+1).padStart(2,'0')+' · '+esc(a[0])+'</summary><p>'+esc(a[1])+'</p></details>').join('')}
 function renderResources(){$('resource-list').innerHTML=d.resources.map(r=>'<a href="'+esc(cleanUrl(r.url))+'" target="_blank" rel="noopener noreferrer"><span>'+esc(r.type)+' ↗</span><strong>'+esc(r.title)+'</strong></a>').join('')}
@@ -101,4 +125,366 @@ $('undo-progress').addEventListener('click',()=>{
 });
 makePath();makeLessonFilters();renderLessons();makePromptFilters();renderPrompts();renderDay7();renderDay30();renderFaq();renderResources();
 if(location.hash.startsWith('#lesson-')){const el=document.getElementById(location.hash.slice(1));if(el)el.open=true}
+})();
+
+/* Bilingual task reader. The share link only carries the selected public example. */
+;(() => {
+  'use strict';
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const langKey = 'gemini-handbook.language';
+  const params = new URLSearchParams(location.search);
+  let saved = '';
+  try { saved = localStorage.getItem(langKey) } catch {}
+  const requested = params.get('lang');
+  const valid = lang => ['zh', 'en'].includes(lang);
+  let english = valid(requested) ? requested === 'en' : valid(saved) ? saved === 'en' :
+      !/^zh(?:-|$)/i.test(navigator.language || 'zh');
+  const t = (zh, en) => english ? en : zh;
+  const current = new Map();
+  const pick = (key, options) => {
+    const index = options.indexOf(params.get(key));
+    return index < 0 ? 0 : index;
+  };
+  const status = one('.book-pop');
+  let delay;
+  function say(message) {
+    status.textContent = message;
+    clearTimeout(delay);
+    delay = setTimeout(() => { status.textContent = '' }, 3000);
+  }
+  const manual = one('.manual-copy');
+  async function copy(value, result) {
+    try {
+      await navigator.clipboard.writeText(value);
+      say(result || t('已复制，可直接粘贴','Copied to clipboard'));
+    } catch {
+      const field = manual.querySelector('textarea');
+      field.value = value;
+      field.rows = value.length < 50 ? 1 : 5;
+      if (!manual.open) manual.showModal();
+      field.focus();
+      field.select();
+    }
+  }
+  function choose(selector,fn) {
+    const items = all(selector);
+    return items.map((item,i) => {
+      item.addEventListener('click', () => {
+        items.forEach((el,j) => el.setAttribute('aria-pressed', String(j===i)));
+        fn(i);
+      });
+      return item;
+    });
+  }
+  const lang = one('.book-lang');
+  const menu = one('.book-more');
+  const toggle = one('.book-menu');
+  function openMenu(show) {
+    menu.hidden = !show;
+    menu.classList.toggle('open', show);
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.querySelector('path').setAttribute('d', show ? 'M5 5l14 14M5 19L19 5' : 'M3 7h18M3 12h18M3 17h18');
+    toggle.setAttribute('aria-label',show ? t('关闭菜单','Close menu') : t('打开菜单','Open menu'));
+  }
+  toggle.addEventListener('click', () => openMenu(menu.hidden));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && !menu.hidden) openMenu(false);
+    const wx = event.target.closest('.book-wechat, [data-copy-wechat], [data-wechat], [data-copy="wechat"], [data-copy="AIPMAndy"], #wechatCopy');
+    if (wx) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      copy('AIPMAndy', t('已复制微信号 AIPMAndy','WeChat ID copied · AIPMAndy'));
+    }
+  },true);
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !one('.book-bar').contains(e.target)) openMenu(false);
+  });
+  matchMedia('(min-width:1024px)').addEventListener('change', () => openMenu(false));
+  one('.book-share').addEventListener('click', () => {
+    const address = new URL(document.querySelector('link[rel="canonical"]').href);
+    current.forEach((value,key) => address.searchParams.set(key,value));
+    address.searchParams.set('lang', t('zh','en'));
+    copy(address.href,t('已复制分享链接','Share link copied'));
+  });
+  all('[data-lesson-copy]').forEach(button => button.addEventListener('click', () => {
+    copy(button.closest('.practice').querySelector('p').innerText);
+  }));
+  function showTarget(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id==='edition' || el.closest('.original-source,.book-end')) root.classList.add('show-source');
+    if (el.matches('details')) el.open = true;
+    const detail = el.querySelector('details.lesson-detail');
+    if (detail) detail.open = true;
+    const trigger = el.querySelector('.team-trigger');
+    if (trigger?.getAttribute('aria-expanded') === 'false') trigger.click();
+  }
+  document.addEventListener('click',event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) showTarget(anchor.hash.slice(1));
+  });
+  window.addEventListener('hashchange',() => showTarget(location.hash.slice(1)));
+  function jumpTo(id) {
+    showTarget(id);
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (location.hash !== '#'+id) location.hash = id;
+    node.tabIndex = -1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
+  const tracks = [
+  [
+    "study",
+    "M05",
+    "一份有出处的研究简报",
+    "A sourced brief",
+    "Deep Research",
+    "列出三个待验证的问题，要求每条结论附上原始资料、发布日期和一条反例。先审查研究计划，再开始搜集。",
+    "List three questions to investigate. Ask for an original source, publication date and counterexample for each finding. Review the research plan first."
+  ],
+  [
+    "prototype",
+    "M04",
+    "一个可点击的原型",
+    "A clickable prototype",
+    "Canvas",
+    "用虚构商品做一个单页目录。支持搜索、清空和无结果提示，逐一验证手机与键盘操作，不要发布。",
+    "Use fictional products to create a one-page catalog with search, reset and an empty state. Test it on mobile and with a keyboard. Keep it unpublished."
+  ],
+  [
+    "data",
+    "M09",
+    "一份可复算的报表",
+    "A checkable report",
+    "CSV",
+    "读取我提供的模拟订单表，标出空值和重复行。写明筛选条件、分母和公式，再用三行样本复算结果。",
+    "Use the sample order sheet. Flag missing and duplicate rows. Document filters, denominators and formulas, then check the result on three rows."
+  ],
+  [
+    "writing",
+    "M08",
+    "一篇有依据的文章",
+    "A fact-checked article",
+    "Gemini",
+    "仅用给定材料做文章提纲。每段先列来源和原话，再写草稿。把还需要采访才能确认的内容单列出来。",
+    "Outline an article using only the supplied material. Match each section to its source before drafting. List any detail that needs another interview."
+  ],
+  [
+    "code",
+    "M13",
+    "一次可审查的修改",
+    "A reviewable code change",
+    "Gemini CLI",
+    "只读查看练习项目，找到问题入口和受影响的文件。先交测试计划，获得批准后再改动。汇报差异和运行结果。",
+    "Inspect the practice project in read-only mode. Find the entry point and affected files. Propose a test plan and wait for approval before editing. Report changes and results."
+  ]
+];
+
+  let chosen = pick('goal',tracks.map(row=>row[0]));
+  const goals = choose('.goals button', i => {chosen=i;renderTask()});
+  function renderTask() {
+    const [slug,id,goal,goalEN,toolName,brief,briefEN] = tracks[chosen];
+    current.set('goal',slug);
+    goals.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));
+    one('#model-id').textContent = id;
+    one('#model-tool').textContent = toolName;
+    one('#goal-name').textContent = t(goal,goalEN);
+    one('#goal-copy').textContent = t(brief,briefEN);
+    one('#goal-go').href = one('#lessons .load-note') ? '#lessons' : '#lesson-' + id;
+    one('.spectrum').style.filter = 'hue-rotate(' + chosen*23 + 'deg)';
+  }
+  one('#goal-go').addEventListener('click', () => {
+    if (!one('#lesson-reset').hidden) one('#lesson-reset').click();
+  });
+  one('#ask-gemini').addEventListener('click', () => copy(one('#goal-copy').textContent));
+
+  // The companion index points to the same roles, chapter IDs and templates as the full edition.
+  const entries = [
+  [
+    "Gemini interfaces",
+    "Match a task to the app, AI Studio, CLI or API. Confirm which account and input sources you may use before starting."
+  ],
+  [
+    "Six-part prompt",
+    "State the outcome, inputs, scope, format, acceptance criteria and stop conditions. Ask what is missing before drafting."
+  ],
+  [
+    "Long files and images",
+    "Extract dates, quotes and figures with page references. Verify an example against the source before drawing conclusions."
+  ],
+  [
+    "Canvas prototype",
+    "Build a catalog with fictional products. Include search, an empty state and reset. Test with the keyboard and on a phone."
+  ],
+  [
+    "Deep Research",
+    "Write three research questions and an exclusion list. Review the proposed plan and request original sources and counterexamples."
+  ],
+  [
+    "Workspace summary",
+    "Use only approved excerpts. Create a dated decision log with conflicting statements flagged. Keep replies in draft form."
+  ],
+  [
+    "NotebookLM study",
+    "Turn the reading list into five questions. Cite a source location for each answer and flag unsupported details."
+  ],
+  [
+    "Writing and editing",
+    "Match each paragraph of an outline to evidence. Draft a short article and list missing facts that need confirmation."
+  ],
+  [
+    "Spreadsheet audit",
+    "Check a sample CSV for units, duplicates and missing rows. Show formulas and verify three rows by hand."
+  ],
+  [
+    "Job application",
+    "Match each requirement to a verified work example. Leave gaps explicit and avoid inventing achievements."
+  ],
+  [
+    "Validate demand",
+    "Turn the idea into assumptions, interview questions and a small test. Specify what would change your decision."
+  ],
+  [
+    "Reusable skills",
+    "Document inputs, steps, output shape and review checks. Try a second example and note where the instructions fail."
+  ],
+  [
+    "Gemini CLI",
+    "Inspect the sample project in read-only mode. Identify the relevant files and propose a minimal change and test. Wait for approval before editing."
+  ],
+  [
+    "AI Studio prototype",
+    "Prepare fictional inputs and an expected response format. Check invalid inputs and document failure behavior without exposing credentials."
+  ],
+  [
+    "Multimodal review",
+    "Describe visible details in an approved clip with timestamps. Separate observations from interpretations."
+  ],
+  [
+    "Client delivery",
+    "List the expected files, evidence, review rounds and sign-off owner. Include a sample and leave publication pending."
+  ],
+  [
+    "Privacy",
+    "Remove personal details from the sample. List required permissions and inspect the output before sharing."
+  ],
+  [
+    "Practice roadmap",
+    "Start with a small task each day. Choose a repeatable workflow for a month-long project and define its success measure."
+  ]
+];
+  const finder = one('#index-search');
+  const list = one('#index-results');
+  const more = one('#index-more');
+  const tally = one('#index-tally');
+  let limit = 5;
+  function node(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+  function renderIndex() {
+    const query = finder.value.trim().toLowerCase();
+    const hits = entries.map(([title,brief],index)=>({title,brief,index})).filter(row =>
+      (row.title+' '+row.brief).toLowerCase().includes(query)
+    );
+    const fragment = document.createDocumentFragment();
+    hits.slice(0,limit).forEach(({title,brief,index}) => {
+      const detail = document.createElement('details');
+      const n = String(index+1).padStart(2,'0');
+      const heading = node('summary',title);
+      heading.prepend(node('span',n));
+      const intro = node('p',brief);
+      const action = node('button','Copy exercise');
+      action.type='button';
+      action.addEventListener('click',() => copy(title+'\n\n'+brief));
+      const original = node('a','Full version in Chinese ↗');
+      original.href=one('#lessons .load-note') ? '#lessons' : '#lesson-M'+n;
+      original.addEventListener('click',()=>{if(!one('#lesson-reset').hidden)one('#lesson-reset').click()});
+      detail.append(heading,intro,action,original);
+      fragment.append(detail);
+    });
+    list.replaceChildren(fragment);
+    tally.textContent = hits.length ? hits.length + ' of ' + entries.length : 'No matches. Try a shorter term.';
+    more.hidden = hits.length <= limit;
+    more.textContent = 'Show all '+hits.length;
+  }
+  finder.addEventListener('input',()=>{limit=5;renderIndex()});
+  one('#index-clear').addEventListener('click',()=>{
+    finder.value='';
+    limit=5;
+    renderIndex();
+    finder.focus();
+  });
+  more.addEventListener('click',()=>{
+    limit=entries.length;
+    renderIndex();
+    list.querySelectorAll('summary')[5]?.focus();
+  });
+  renderIndex();
+
+  // This exercise runs entirely on this page, including feedback and reset.
+  const checkForm = one('#practice-check form');
+  const result = checkForm.querySelector('.feedback');
+  checkForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const v = Object.fromEntries(new FormData(checkForm));
+    const matches = Number(v.raw)===130 && Number(v.final)===115;
+    result.textContent = matches ? "Correct. The ten values total 130. Removing the second A3 subtracts 15 and leaves nine orders worth 115." : "Try again. Use the order ID to find the repeated row. Subtract only the second A3 from the total.";
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:'nearest'});
+  });
+  checkForm.addEventListener('input', () => { result.textContent = '' });
+  checkForm.addEventListener('reset', () => {
+    result.textContent = '';
+    checkForm.querySelector('input,select').focus();
+  });
+  all('.to-index,.end-index,.read-return a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.closest('dialog')?.close();
+      jumpTo('field-index');
+    });
+  });
+
+  const title = document.title;
+  const desc = one('meta[name="description"]');
+  const summary = desc.content;
+  function localize() {
+    root.lang = t('zh-CN','en');
+    lang.lang = t('en','zh-CN');
+    lang.setAttribute('aria-label',t('EN · Switch to English','中文 · 切换到中文'));
+    document.title = t(title,lang.dataset.title);
+    desc.content = t(summary,lang.dataset.description);
+    openMenu(false);
+    all('[data-zh-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.zhLabel,el.dataset.enLabel)));
+    renderTask();
+  }
+  lang.addEventListener('click', () => {
+    english = !english;
+    const code = t('zh','en');
+    try { localStorage.setItem(langKey,code) } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang',code);
+      try {history.replaceState(history.state,'',url)} catch {}
+    }
+    root.classList.toggle('show-source',!!one('.original-source') && scrollY > one('.colophon').offsetTop);
+    localize();
+  });
+  localize();
+  if (location.hash) requestAnimationFrame(() => {
+    const id = location.hash.slice(1);
+    showTarget(id);
+    document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+  });
 })();
