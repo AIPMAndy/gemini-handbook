@@ -12,3 +12,12 @@ Version: 1.0.0, verified 2026-11-23
 Official references and limitations are included in course data and each module.
 No user data collection on the site. Checkboxes store progress in browser localStorage only.
 Credits: AI 酋长 Andy · 星觉科技. Contact WeChat AIPMAndy. Websites: https://metaver.vip/ and https://www.a6no1.cn/.
+
+## 按任务阅读
+
+- [学习路径](https://aipmandy.github.io/gemini-handbook/#paths) 按角色选择起点和适合的课程。
+- [18 章实战教程](https://aipmandy.github.io/gemini-handbook/#lessons) 查找具体任务，核对操作步骤、练习和验收要求。
+- [32 个任务模板](https://aipmandy.github.io/gemini-handbook/#prompts) 按任务筛选指令，检查输入、输出和风险边界。
+- [7 天与 30 天训练](https://aipmandy.github.io/gemini-handbook/#bootcamp) 从每日练习过渡到完整项目。
+- [质量与安全](https://aipmandy.github.io/gemini-handbook/#quality) 在对外交付前核实事实和权限。
+- [官方资料与维护说明](https://aipmandy.github.io/gemini-handbook/#sources) 查询功能和额度时，回到对应的官方说明核实。
