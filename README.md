@@ -1,6 +1,6 @@
-# Gemini 保姆级实战攻略 · AI 酋长 Andy
+# Gemini 保姆级实战攻略 · AI酋长Andy
 
-> 不是学会聊天，是学会交付。独立免费中文教程，**非 Google 官方**。\n\n**作者联系：AI 酋长 Andy｜微信 `AIPMAndy`（在微信搜索添加）｜[个人官网 metaver.vip](https://metaver.vip/)｜[AI 咨询与陪跑服务](https://metaver.vip/services)｜[星觉科技](https://www.a6no1.cn/)。** 本教程永久免费阅读，联系作者完全自愿。
+> 不是学会聊天，是学会交付。独立免费中文教程，**非 Google 官方**。\n\n**作者联系：AI酋长Andy｜微信 `AIPMAndy`（在微信搜索添加）｜[个人官网 metaver.vip](https://metaver.vip/)｜[AI 咨询与陪跑服务](https://metaver.vip/services)｜[星觉科技](https://www.a6no1.cn/)。** 本教程永久免费阅读，联系作者完全自愿。
 
 - 🌐 在线网站：**https://aipmandy.github.io/gemini-handbook/**
 - 📘 完整 PDF：**https://aipmandy.github.io/gemini-handbook/downloads/gemini-practical-handbook.pdf**
@@ -15,16 +15,16 @@
 - 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 - 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/gemini-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/gemini-handbook)
 - 联系：微信 `AIPMAndy`（备注「gemini-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
-- 许可：CC BY-NC 4.0。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 许可：代码 MIT / 内容 CC BY-NC-SA 4.0。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
 - 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
 
 ## 常见问题
 
-**这是什么？**Gemini 保姆级实战攻略 · AI 酋长 Andy：Gemini 保姆级中文实战攻略：完整教程、Prompt 模板与 PDF 电子书，非官方
+**这是什么？**Gemini 保姆级实战攻略 · AI酋长Andy：Gemini 保姆级中文实战攻略：完整教程、Prompt 模板与 PDF 电子书，非官方
 
 **包含什么？**主要模块：交付物、设计原则、维护与复现、重要免责、作者与业务联系、独立仓库迁移（2026-11-23）。
 
-**要花钱吗？**按 CC BY-NC 4.0 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+**要花钱吗？**按代码 MIT / 内容 CC BY-NC-SA 4.0 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
 
 **怎么开始？**直接打开 https://aipmandy.github.io/gemini-handbook/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
 
@@ -86,11 +86,11 @@ node --check site.js
 
 ## 重要免责
 
-Gemini 及其衍生产品名称归各自权利人所有。本项目由 AI 酋长 Andy 独立编写，非 Google 官方、非授权培训。版权、隐私和服务条款请以 Google 官方为准。关于 Skills、Deep Research、Canvas 和 API 的可用性不能保证对所有账户一致。
+Gemini 及其衍生产品名称归各自权利人所有。本项目由 AI酋长Andy 独立编写，非 Google 官方、非授权培训。版权、隐私和服务条款请以 Google 官方为准。关于 Skills、Deep Research、Canvas 和 API 的可用性不能保证对所有账户一致。
 
 ## 作者与业务联系
 
-**AI 酋长 Andy**｜星觉科技  
+**AI酋长Andy**｜星觉科技  
 个人官网：[metaver.vip](https://metaver.vip/) · 企业与项目：[www.a6no1.cn](https://www.a6no1.cn/) · 微信：`AIPMAndy`
 
 网站代码 MIT；教程文字及模板 CC BY-NC-SA 4.0。详见 `LICENSE.md`。
