@@ -1,4 +1,10 @@
-(()=>{'use strict';const d=window.GEMINI_GUIDE;const root=document.getElementById('print-root');if(!d){root.textContent='教程数据加载失败。请刷新或返回主站。';return}const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const ptext=p=>['【目标】'+p.task,'【材料】'+p.input+'；仅使用有权处理的资料。','【输出】'+p.output,'【验收】'+p.accept,'【限制】'+p.boundary+'；不删除、不擅自外发、不处理未经授权的客户隐私。','【复核】逐项报告「通过/失败/未验证」，不能凭空填写缺失事实。','【待填材料】[请填写]'].join('\n');
+(()=>{'use strict';const d=window.GEMINI_GUIDE;const root=document.getElementById('print-root');if(!d||!Array.isArray(d.modules)||!d.modules.length){
+  const warning=document.createElement('p');
+  warning.setAttribute('role','status');
+  warning.textContent='完整课程暂时无法加载，仍可查看各章要点或下载 PDF。';
+  root.prepend(warning);
+  return;
+}const e=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const ptext=p=>['【目标】'+p.task,'【材料】'+p.input+'；仅使用有权处理的资料。','【输出】'+p.output,'【验收】'+p.accept,'【限制】'+p.boundary+'；不删除、不擅自外发、不处理未经授权的客户隐私。','【复核】逐项报告「通过/失败/未验证」，不能凭空填写缺失事实。','【待填材料】[请填写]'].join('\n');
 const out=[];
 out.push('<section class="cover"><div class="eyebrow">AI CHIEF ANDY / GEMINI FIELD GUIDE / 2026</div><h1>Gemini<br><em>保姆级</em><br>实战攻略</h1><p>不是学会聊天，是学会交付。18 个实战章节、32 个复制即用的任务协议、7 天训练营、30 天项目路线。从第一次提问，到研究、写作、数据与开发。</p><div class="metadata"><div><b>作者：</b>'+e(d.author)+'</div><div><b>版本：</b>v'+e(d.version)+' · 官方资料核验 '+e(d.verified)+'</div><div><b>网站：</b><a href="'+e(d.canonical)+'">'+e(d.canonical)+'</a></div><div><b>微信：</b>'+e(d.wechat)+'（在微信搜索添加）</div><div><b>个人官网：</b><a href="'+e(d.home)+'">'+e(d.home)+'</a></div><div><b>AI 咨询与陪跑服务：</b><a href="https://metaver.vip/services">https://metaver.vip/services</a></div><div><b>使用说明：</b>本教程独立编写，与 Google 无官方关联；免费阅读和个人学习不需要留资。产品和配额以官方资料为准。</div></div></section>');
 out.push('<section class="toc"><div class="eyebrow">TABLE OF CONTENTS</div><h2>从任务到交付的完整地图</h2><p class="lead">建议先按照 7 天入门路线完成一个作品，再挑选适合自己的岗位路径，全部章节可自由选读。</p><ol>'+d.modules.map(m=>'<li>'+e(m.id)+' · '+e(m.title)+'</li>').join('')+'</ol><p class="lead">后续附录：32 份 Prompt 原文、7 天训练表、30 天任务表、常见问题、官方参考资料。</p></section>');
@@ -9,5 +15,9 @@ out.push('<section class="overview"><div class="eyebrow">WEEK ONE</div><h2 class
 out.push('<section class="overview"><div class="eyebrow">MONTH ONE</div><h2 class="page-title">30 天项目路线</h2><table><thead><tr><th style="width:60px">天数</th><th>每日真实任务</th><th style="width:130px">留存产物</th></tr></thead><tbody>'+d.days30.map(a=>'<tr><td>'+a.day+'</td><td>'+e(a.title)+'</td><td>'+e(a.artifact)+'</td></tr>').join('')+'</tbody></table><p class="lead">衡量标准：不追求一天 100 条 AI 回复，追求成果可打开、可复算、可复盘。</p></section>');
 out.push('<section class="overview"><div class="eyebrow">QUESTIONS & RISKS</div><h2 class="page-title">常见问题和风险边界</h2>'+d.faq.map((x,i)=>'<div class="faq-item"><b>'+String(i+1).padStart(2,'0')+' · '+e(x[0])+'</b><p>'+e(x[1])+'</p></div>').join('')+'</section>');
 out.push('<section class="overview"><div class="eyebrow">VERIFY BEFORE YOU TRUST</div><h2 class="page-title">官方资料和更新入口</h2><p class="lead">功能、模型、国家/地区支持、账号权益、API 价格会变化。以下链接供读者自己复核。</p><ol class="linklist">'+d.resources.map(r=>'<li><b>'+e(r.title)+'</b> · '+e(r.type)+' <a href="'+e(r.url)+'">'+e(r.url)+'</a></li>').join('')+'</ol><div class="independent">独立教育内容 · 非 Google 官方合作或授权教程。<br>AI酋长Andy · 星觉科技　｜　微信 '+e(d.wechat)+'　｜　<a href="'+e(d.home)+'">个人官网 '+e(d.home)+'</a>　｜　<a href="https://metaver.vip/services">AI 咨询与陪跑服务</a>　｜　<a href="'+e(d.company)+'">'+e(d.company)+'</a><br>线上完整版：<a href="'+e(d.canonical)+'">'+e(d.canonical)+'</a></div></section>');
-root.innerHTML=out.join('');document.getElementById('print-button').addEventListener('click',()=>window.print());
+root.innerHTML=out.join('');
+const current=document.getElementById(location.hash.slice(1));
+if(current&&root.contains(current))current.scrollIntoView({block:'start',behavior:'instant'});
+document.getElementById('print-button').hidden=false;
+document.getElementById('print-button').addEventListener('click',()=>window.print());
 })();

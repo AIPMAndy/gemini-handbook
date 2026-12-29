@@ -24,6 +24,21 @@
 <meta name="twitter:description" content="从研究简报、Canvas 原型、CSV 报表到 Gemini CLI，按成果选择练习。包含 18 章教程、32 个任务模板和训练计划。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/AIPMAndy/gemini-handbook/main/field-cover.png">
+<style>
+html:has(#worked-example:target){scroll-behavior:auto}
+#worked-example{background:var(--sheet);color:var(--type);font-family:var(--bodyface);scroll-margin-top:1rem;overflow-wrap:anywhere}
+#worked-example .book-in{padding-block:clamp(22px,3vw,38px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+#worked-example h2{color:inherit;margin:0 0 .5em;font:600 clamp(19px,2vw,25px)/1.4 var(--bookface);letter-spacing:-.01em}
+#worked-example p{margin:.45em 0 0;max-width:76ch;font:400 16px/1.7 var(--bodyface);color:inherit}
+#worked-example .example-note{font-size:14px;color:var(--book-muted)}
+#worked-example details{background:transparent;color:inherit;border:0;margin:6px 0 0;padding:0;box-shadow:none}
+#worked-example summary,#worked-example a{font:600 14px/1.45 var(--bodyface);color:var(--inkmark);cursor:pointer}
+#worked-example summary{display:list-item;min-height:44px;padding:12px 0;list-style:revert}
+#worked-example summary::after{content:none}
+#worked-example .example-refs{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}
+#worked-example a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#worked-example :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
 <a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
@@ -136,6 +151,34 @@
       <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
     </div>
   </div>
+  <section id="worked-example" tabindex="-1">
+    <div class="book-in">
+      <div class="cn-text" lang="zh-CN" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">订单有重复行，怎样复算去重前后的总额？</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">10 行合计 130。同一订单号只保留首行，第二个 A3 扣除 15，余下 9 单合计 115。</p>
+          <p class="example-note">不同订单的相同金额要保留。同号金额冲突时先查原单，只在副本上试算。</p>
+        </div>
+        <details><summary>查看模拟输入与出处</summary>
+          <p itemprop="text">按订单号和金额读取 A1 10、A2 20、A3 15、A4 5、A5 25、A6 10、A7 5、A8 15、A9 10、A3 15。</p>
+          <div class="example-refs"><a itemprop="citation" href="print.html#M09">M09 · 表格复核</a><a itemprop="citation" href="data.js">课程数据</a><a itemprop="citation" href="?lang=en#practice-check">试做英文原题</a><a href="llms.txt">AI 导读</a></div>
+          <p class="example-note">互动原题需要启用脚本。也可直接按以上样例复核，无需登录。</p>
+        </details>
+      </div>
+      <div class="en-text" lang="en" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">How do I verify the total after deduplicating orders?</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">The 10 rows total 130. Keep the first row per ID. Removing the second A3 subtracts 15, leaving 9 orders worth 115.</p>
+          <p class="example-note">Keep equal amounts for different IDs. If amounts differ for one ID, check the original order first. Work on a copy.</p>
+        </div>
+        <details><summary>Sample inputs and sources</summary>
+          <p itemprop="text">Order IDs and amounts are A1 10, A2 20, A3 15, A4 5, A5 25, A6 10, A7 5, A8 15, A9 10, A3 15.</p>
+          <div class="example-refs"><a itemprop="citation" href="print.html#M09">M09 · Data checks (ZH)</a><a itemprop="citation" href="data.js">Reference data</a><a itemprop="citation" href="?lang=en#practice-check">Check your answer</a><a href="llms.txt">AI reading guide</a></div>
+          <p class="example-note">The interactive check requires JavaScript. You can also verify the example above by hand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section class="lessons-en en-text" lang="en" id="field-index">
       <div class="book-in">
         <div>
@@ -220,7 +263,26 @@ A9  10     A3  15</span>
 <section class="section wrap" id="lessons">
  <div class="section-head"><div><span class="section-num">02 / ALL LESSONS</span><h2>18 章。每章都能找到一件具体的事。</h2><p>每章都有目标、步骤、练习、交付文件、验收口径、风险提醒和官方来源。</p></div><a href="./print.html" class="quiet-link">查看完整印刷版 ↗</a></div>
  <div class="filters"><label class="input-label" for="lesson-search">搜索课程</label><input id="lesson-search" type="search" placeholder="例如：Canvas、研究、API、Skills、求职" autocomplete="off"><div id="lesson-filters" class="chips" role="group" aria-label="课程分类"></div><span id="lesson-count" class="result-count" role="status"></span><button id="lesson-reset" class="filter-reset" type="button" hidden>清空筛选</button></div>
- <div class="lesson-list" id="lesson-list"></div><div class="empty" id="lesson-empty" hidden>没有找到对应章节，试试更短的关键词。</div>
+ <div class="lesson-list" id="lesson-list">
+<article id="lesson-M01"><h3>M01 · 账号、入口与版本：先分清四个 Gemini</h3><p>区分 Gemini App、Google AI Studio、Gemini API、Gemini CLI，不把教程写成按钮说明。</p><p>交付 《第一次 Gemini 交付.md》</p><a href="print.html#M01">查看 M01 复核标准</a></article>
+<article id="lesson-M02"><h3>M02 · 不会写提示词？先学六字段任务协议</h3><p>从随便聊天升级为任务输入、约束和验收。</p><p>交付 《可复用的六字段 Prompt》</p><a href="print.html#M02">查看 M02 复核标准</a></article>
+<article id="lesson-M03"><h3>M03 · 文件、图片和长材料：先提取证据再下结论</h3><p>学会用 Gemini 对文档和图片做结构化分析。</p><p>交付 《文件证据表.csv》</p><a href="print.html#M03">查看 M03 复核标准</a></article>
+<article id="lesson-M04"><h3>M04 · Canvas：做文档、网页、演示与交互原型</h3><p>让 Gemini 在 Canvas 中产出可检查作品。</p><p>交付 《Canvas 落地页》</p><a href="print.html#M04">查看 M04 复核标准</a></article>
+<article id="lesson-M05"><h3>M05 · Deep Research：先编辑研究计划再运行</h3><p>得到有来源、有反证、有不确定性说明的研究报告。</p><p>交付 《来源可追溯的研究简报》</p><a href="print.html#M05">查看 M05 复核标准</a></article>
+<article id="lesson-M06"><h3>M06 · Google Workspace：邮件、文档和云盘信息整合</h3><p>把授权资料变成可核查的周报，不擅自发送邮件。</p><p>交付 《可回溯的项目周报》</p><a href="print.html#M06">查看 M06 复核标准</a></article>
+<article id="lesson-M07"><h3>M07 · NotebookLM 与 Gemini：用自己的资料学习</h3><p>区分资料型问答与通用聊天，搭建可信知识索引。</p><p>交付 《3份来源的学习地图》</p><a href="print.html#M07">查看 M07 复核标准</a></article>
+<article id="lesson-M08"><h3>M08 · 写作与内容生产：从素材到可发布终稿</h3><p>不靠 AI 瞎编，把真实素材加工成平台内容。</p><p>交付 《内容稿+事实核验表》</p><a href="print.html#M08">查看 M08 复核标准</a></article>
+<article id="lesson-M09"><h3>M09 · Excel / CSV 数据分析：必须可复算</h3><p>用可验证的分析取代炫目的无依据图表。</p><p>交付 《指标表+复算公式+图表说明》</p><a href="print.html#M09">查看 M09 复核标准</a></article>
+<article id="lesson-M10"><h3>M10 · 求职与职业发展：围绕证据重构简历</h3><p>把工作经历转换为岗位对应的能力证据。</p><p>交付 《JD-能力证据矩阵》</p><a href="print.html#M10">查看 M10 复核标准</a></article>
+<article id="lesson-M11"><h3>M11 · 创业者：用 Gemini 验证需求而非虚构市场</h3><p>用 AI 减少信息整理成本，但商业判断回到客户证据。</p><p>交付 《MVP 假设/实验/成功阈值》</p><a href="print.html#M11">查看 M11 复核标准</a></article>
+<article id="lesson-M12"><h3>M12 · Skills：用可复用指令替代重复劳动</h3><p>创建个人版 Gemini Skills，理解从 Gems 迁移的新规则。</p><p>交付 《Skill 指令+3次测试记录》</p><a href="print.html#M12">查看 M12 复核标准</a></article>
+<article id="lesson-M13"><h3>M13 · Gemini CLI：在本地项目里安全改代码</h3><p>安全安装 Gemini CLI，完成一个可回滚的小任务。</p><p>交付 《代码 diff+测试结果+回滚说明》</p><a href="print.html#M13">查看 M13 复核标准</a></article>
+<article id="lesson-M14"><h3>M14 · Google AI Studio：从 Prompt 到最小 API Demo</h3><p>完成本地可运行的 API 原型，密钥不泄露。</p><p>交付 《app.py+README+安全检查清单》</p><a href="print.html#M14">查看 M14 复核标准</a></article>
+<article id="lesson-M15"><h3>M15 · 多模态：图片、音频、视频的正确使用</h3><p>用一组可核验实验理解多模态模型的适用边界。</p><p>交付 《多模态测试记录》</p><a href="print.html#M15">查看 M15 复核标准</a></article>
+<article id="lesson-M16"><h3>M16 · 把 Gemini 变成可交付服务：先定义结果</h3><p>从单次提问升级为可售卖的明确交付，但不承诺收益。</p><p>交付 《可交付服务规格书》</p><a href="print.html#M16">查看 M16 复核标准</a></article>
+<article id="lesson-M17"><h3>M17 · 隐私与权限：保护客户、作品和 API Key</h3><p>按数据类型设置使用边界，不用假安全替代真实防护。</p><p>交付 《AI 使用权限清单》</p><a href="print.html#M17">查看 M17 复核标准</a></article>
+<article id="lesson-M18"><h3>M18 · 7天训练与30天项目：真正做完一次闭环</h3><p>完整走通需求→资料→提示词→执行→验收→复盘。</p><p>交付 《30天 Gemini 实战作品集》</p><a href="print.html#M18">查看 M18 复核标准</a></article>
+</div><div class="empty" id="lesson-empty" hidden>没有找到对应章节，试试更短的关键词。</div>
 </section>
 <section class="section wrap" id="prompts">
  <div class="section-head"><div><span class="section-num">03 / COPY-READY PROMPTS</span><h2>32 个任务模板，不需要从零编提示词。</h2><p>每个模板都有输入、输出、验收和风险边界。复制后填入自己的授权材料，不把示例当作已实测结果。</p></div></div>

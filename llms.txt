@@ -5,13 +5,25 @@ Website: https://aipmandy.github.io/gemini-handbook/
 Full print: https://aipmandy.github.io/gemini-handbook/print.html
 Free PDF: https://aipmandy.github.io/gemini-handbook/downloads/gemini-practical-handbook.pdf
 Source: https://github.com/AIPMAndy/gemini-handbook
-Version: 1.0.0, verified 2026-11-23
+Version: 1.0.1, verified 2026-11-23
 
 18 lessons: Gemini App, prompting, files, Canvas, Deep Research, Workspace, NotebookLM, content, data, hiring, startup, Skills, Gemini CLI, AI Studio/API, multimodal, delivery, safety, 7/30-day training.
 32 task prompts, five role-based learning paths, 7-day and 30-day training.
 Official references and limitations are included in course data and each module.
 No user data collection on the site. Checkboxes store progress in browser localStorage only.
 Credits: AI酋长Andy · 星觉科技. Contact WeChat AIPMAndy. Websites: https://metaver.vip/ and https://www.a6no1.cn/.
+
+## 只读练习 · 订单有重复行，怎样复算去重前后的总额？
+
+- [看简答与推导](https://aipmandy.github.io/gemini-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/gemini-handbook/?lang=en#worked-example)
+- 模拟输入　按订单号和金额读取 A1 10、A2 20、A3 15、A4 5、A5 25、A6 10、A7 5、A8 15、A9 10、A3 15。
+- 预期输出　10 行合计 130。同一订单号只保留首行，第二个 A3 扣除 15，余下 9 单合计 115。
+- 例外与边界　不同订单的相同金额要保留。同号金额冲突时先查原单，只在副本上试算。
+- [英文原题](https://aipmandy.github.io/gemini-handbook/?lang=en#practice-check)　raw = 130 · final = 115
+- [延伸阅读 · M09 · 表格复核](https://aipmandy.github.io/gemini-handbook/print.html#M09) · [原始资料 · data.js](https://aipmandy.github.io/gemini-handbook/data.js)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- How do I verify the total after deduplicating orders? Order IDs and amounts are A1 10, A2 20, A3 15, A4 5, A5 25, A6 10, A7 5, A8 15, A9 10, A3 15. The 10 rows total 130. Keep the first row per ID. Removing the second A3 subtracts 15, leaving 9 orders worth 115. Keep equal amounts for different IDs. If amounts differ for one ID, check the original order first. Work on a copy.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
 
 ## 按任务阅读
 
