@@ -182,7 +182,7 @@ def pdf(data):
         p(s,esc(x["title"])+"（"+esc(x["type"])+"）",st["h3"])
         p(s,'<link href="'+esc(x["url"])+'" color="#1c7775">'+esc(x["url"])+"</link>",st["small"])
     p(s,"关于作者与独立声明",st["h2"])
-    p(s,'AI 酋长 Andy · 星觉科技。个人官网：<link href="'+esc(data["home"])+'" color="#1c7775">'+esc(data["home"])+'</link>；AI 咨询与陪跑：<link href="https://metaver.vip/services" color="#1c7775">https://metaver.vip/services</link>；企业服务：<link href="'+esc(data["company"])+'" color="#1c7775">'+esc(data["company"])+'</link>；微信：'+esc(data["wechat"])+'。本教程免费独立编写，与 Google 无官方合作关系，不承诺商业收益。',st["body"])
+    p(s,'AI酋长Andy · 星觉科技。个人官网：<link href="'+esc(data["home"])+'" color="#1c7775">'+esc(data["home"])+'</link>；AI 咨询与陪跑：<link href="https://metaver.vip/services" color="#1c7775">https://metaver.vip/services</link>；企业服务：<link href="'+esc(data["company"])+'" color="#1c7775">'+esc(data["company"])+'</link>；微信：'+esc(data["wechat"])+'。本教程免费独立编写，与 Google 无官方合作关系，不承诺商业收益。',st["body"])
     p(s,"源代码："+esc(data["sourceRepo"]),st["small"])
     # PDF bytes should be reproducible across builds.
     rl_config.invariant = 1
