@@ -33,3 +33,8 @@ Credits: AI酋长Andy · 星觉科技. Contact WeChat AIPMAndy. Websites: https:
 - [7 天与 30 天训练](https://aipmandy.github.io/gemini-handbook/#bootcamp) 从每日练习过渡到完整项目。
 - [质量与安全](https://aipmandy.github.io/gemini-handbook/#quality) 在对外交付前核实事实和权限。
 - [官方资料与维护说明](https://aipmandy.github.io/gemini-handbook/#sources) 查询功能和额度时，回到对应的官方说明核实。
+
+## 机器可读资源 / Machine-readable
+
+- [全站目录 catalog.json](https://aipmandy.github.io/catalog.json)：全部开源手册与免费工具入口（名称、用途、链接）。
+- [AI 使用指南 AGENTS.md](https://aipmandy.github.io/AGENTS.md)：给 AI Agent 的事实、用法与引用规则。
