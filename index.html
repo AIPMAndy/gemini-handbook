@@ -327,4 +327,24 @@ A9  10     A3  15</span>
 </main>
 <footer lang="zh-CN" class="book-end footer wrap"><div><b>GEMINI FIELD GUIDE</b><span>© 2026 AI酋长Andy · 星觉科技。独立开源教程，非 Google 官方产品或授权合作。</span></div><div><a href="#top">返回顶部 ↑</a><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a href="#contact">微信 AIPMAndy</a><a href="https://github.com/AIPMAndy/gemini-handbook">源代码 ↗</a><a href="https://support.google.com/gemini/" target="_blank" rel="noopener noreferrer">官方帮助 ↗</a></div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script data-aw="pv-v1">
+(() => {
+ if (location.origin!=='https://aipmandy.github.io' || top!==self || window.__awVisible || navigator.doNotTrack==='1' || navigator.globalPrivacyControl || navigator.webdriver) return;
+ const path='/gemini-handbook/';
+ if (path==='/' ? !['/','/index.html'].includes(location.pathname) : !location.pathname.startsWith(path)) return;
+ window.__awVisible=true;
+ let sent=false;
+ function show(){
+  if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(sent || document.visibilityState!=='visible' || document.prerendering)return;
+   sent=true;
+   document.removeEventListener('visibilitychange',show);
+   fetch('https://metaver.vip/api/analytics/collect',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({type:'PAGE_VIEW',path,target:'pages:visible-v1'})}).catch(()=>{});
+  }));
+ }
+ document.addEventListener('visibilitychange',show);
+ show();
+})();
+</script>
 </body></html>
